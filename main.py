@@ -10,7 +10,7 @@ import notification_manager as mn
 import time
 
 # ======================= Set the Dates ===============================
-while True
+while True:
     time.sleep(60)
     today = datetime.now()
     day_6month = today + timedelta(days=182)
