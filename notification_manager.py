@@ -1,3 +1,7 @@
+import os
+from dotenv import load_dotenv
+import smtplib
+
 class NotificationManager:
     #This class is responsible for sending notifications with the deal flight details.
         def __init__(self):
