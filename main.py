@@ -6,9 +6,11 @@ import flight_search as sfs
 from data_manager import DataManager
 from pprint import pprint
 import flight_data
+import notification_manager as mn
 
 # ======================= Set the Dates ===============================
 
+notification_manager = mn.NotificationManager()
 today = datetime.now()
 day_6month = today + timedelta(days=182)
 
@@ -32,3 +34,5 @@ print(f"cheapest_flight_price {cheapest_flight.price} and {sheet_data[0]['lowest
 if cheapest_flight.price != "N/A" and cheapest_flight.price < sheet_data[0]['lowestPrice']:
     pprint(f"Lower price flight found to {sheet_data[0]['city']}!")
     data_manager.update_lowest_price(sheet_data[0]["id"], cheapest_flight.price)
+    message = f"Lower price flight found to {sheet_data[0]['city']}!"
+    notification_manager.send_notification(message)
