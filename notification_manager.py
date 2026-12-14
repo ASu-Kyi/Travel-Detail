@@ -1,9 +1,9 @@
 class NotificationManager:
     #This class is responsible for sending notifications with the deal flight details.
         def __init__(self):
-        load_dotenv()
-        self.email = os.getenv("MY_EMAIL")
-        self.password = os.getenv("PASSWORD")
+            load_dotenv()
+            self.email = os.getenv("MY_EMAIL")
+            self.password = os.getenv("PASSWORD")
 
     def send_notification(self, notification):
 
