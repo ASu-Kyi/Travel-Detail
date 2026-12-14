@@ -5,13 +5,13 @@ class NotificationManager:
             self.email = os.getenv("MY_EMAIL")
             self.password = os.getenv("PASSWORD")
 
-    def send_notification(self, notification):
+        def send_notification(self, notification):
 
-        with smtplib.SMTP("smtp.gmail.com", 587) as connection:
-            connection.starttls()
-            connection.login(self.email, self.password)
-            connection.sendmail(
-                from_addr=self.email,
-                to_addrs=self.email,
-                msg=f"Subject:Flight Notification\n\n{notification}"
-            )
+            with smtplib.SMTP("smtp.gmail.com", 587) as connection:
+                connection.starttls()
+                connection.login(self.email, self.password)
+                connection.sendmail(
+                    from_addr=self.email,
+                    to_addrs=self.email,
+                    msg=f"Subject:Flight Notification\n\n{notification}"
+                )
